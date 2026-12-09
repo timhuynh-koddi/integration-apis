@@ -1,0 +1,27 @@
+{
+  "platform": "Google Shopping",
+  "levels": ["Product"],
+  "fields": [
+    {"id": "flatPrice", "level": "Product", "values": ["set"]},
+    {"id": "carrierPrice", "level": "Product", "values": ["set"]},
+    {"id": "carrierPriceFlatAdjustment", "level": "Product", "values": ["set"]},
+    {"id": "carrierPricePercentageAdjustment", "level": "Product", "values": ["set"]},
+    {"id": "fixedMinTransitTime", "level": "Product", "values": ["set"]},
+    {"id": "fixedMaxTransitTime", "level": "Product", "values": ["set"]},
+    {"id": "carrierTransitTime", "level": "Product", "values": ["set"]},
+    {"id": "minHandlingTime", "level": "Product", "values": ["set"]},
+    {"id": "maxHandlingTime", "level": "Product", "values": ["set"]}
+  ],
+  "combos": [
+    {"carrierPriceFlatAdjustment": "set", "carrierPrice": "set", "source": "googleshopping/products_accounts_product_inputs.md:264"},
+    {"carrierPricePercentageAdjustment": "set", "carrierPrice": "set", "source": "googleshopping/products_accounts_product_inputs.md:268"},
+    {"fixedMaxTransitTime": "set", "maxHandlingTime": "set", "source": "googleshopping/products_accounts_product_inputs.md:258,262"},
+    {"carrierTransitTime": "set", "maxHandlingTime": "set", "source": "googleshopping/products_accounts_product_inputs.md:262"},
+    {"fixedMinTransitTime": "set", "fixedMaxTransitTime": "set", "source": "googleshopping/products_accounts_product_inputs.md:269"},
+    {"minHandlingTime": "set", "maxHandlingTime": "set", "source": "googleshopping/products_accounts_product_inputs.md:265"}
+  ],
+  "notes": {
+    "Product": "Google Shopping is the Merchant API (accounts, products, reports), not a campaign hierarchy, so only the product shipping rules are mapped. A link means the attributes must be provided together. Not linked, because they exclude each other: flatPrice cannot be set with carrierPrice or its adjustments, and the two adjustments cannot be set together (product_inputs.md:263,264,268); fixedMin/MaxTransitTime cannot be set with carrierTransitTime (product_inputs.md:258,269). Account-level settings (shipping, returns, programs) are not mapped."
+  },
+  "source_doc": "googleshopping/"
+}
