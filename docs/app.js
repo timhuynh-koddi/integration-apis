@@ -6,6 +6,10 @@ const PLATFORMS = [
   {id: "ttd", file: "data/ttd.json", label: "The Trade Desk"},
   {id: "googleads", file: "data/googleads.json", label: "Google Ads"},
   {id: "pinterest", file: "data/pinterest.json", label: "Pinterest"},
+  {id: "dv360", file: "data/dv360.json", label: "DV360"},
+  {id: "gam", file: "data/gam.json", label: "Google Ad Manager"},
+  {id: "universalads", file: "data/universalads.json", label: "Universal Ads"},
+  {id: "googleshopping", file: "data/googleshopping.json", label: "Google Shopping"},
 ];
 const $ = (id) => document.getElementById(id);
 const key = (f, v) => f + "\u0000" + v;

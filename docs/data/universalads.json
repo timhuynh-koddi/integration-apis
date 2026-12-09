@@ -1,0 +1,20 @@
+{
+  "platform": "Universal Ads",
+  "levels": ["Campaign", "Ad Set", "Ad"],
+  "fields": [
+    {"id": "campaign_type", "level": "Campaign", "values": ["performance", "content_select"]},
+    {"id": "content_select_goal", "level": "Campaign", "values": ["olympics", "genre", "network", "mlb", "college_football", "hispanic_heritage_month", "nba", "halloween", "nfl"]},
+    {"id": "objective", "level": "Campaign", "values": ["awareness", "web_conversions", "app_promotion"]},
+    {"id": "bid_type", "level": "Ad Set", "values": ["cpm"]},
+    {"id": "regulated_content", "level": "Ad Set", "values": ["unregulated", "regulated"]},
+    {"id": "day_parting.timezone", "level": "Ad Set", "values": ["viewer", "ad_account"]},
+    {"id": "status", "level": "Ad", "values": ["active", "paused"]}
+  ],
+  "combos": [],
+  "notes": {
+    "Campaign": "No links are mapped: campaign_management.md lists these as plain enums and states no rule tying one setting to another. Unverified: whether content_select_goal is only valid with campaign_type = content_select (the field is nullable, campaign_management.md:224).",
+    "Ad Set": "Only fields with enum values are listed. Budgets, bid, targeting and placement are free-form or nested objects with no stated dependencies.",
+    "Ad": "Create accepts status paused or active (campaign_management.md:47). Update accepts active or paused (campaign_management.md:91)."
+  },
+  "source_doc": "universalads/"
+}
